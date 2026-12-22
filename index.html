@@ -1,53 +1,33 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fff5dc">
-<title>英语闯关｜玩一局，学一句</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff4df"><title>英语闯关｜狐狸英语乐园</title>
 <style>
-:root{--ink:#27334b;--purple:#7458db;--yellow:#ffd65e;--green:#65c99d;--pink:#ff8c9c;--bg:#fff6e5}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--ink)}
-button{font:inherit;border:0;cursor:pointer}.app{max-width:520px;min-height:100vh;margin:auto;padding:0 18px 28px;display:flex;flex-direction:column}
-header{height:64px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:20px;font-weight:950}.score{background:white;border-radius:30px;padding:9px 13px;font-weight:900;box-shadow:0 3px 0 #f0e5d1}
-.hero{background:var(--purple);color:white;border-radius:27px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 7px 0 #5941b7}.hero small{font-size:11px;letter-spacing:1px;font-weight:900;opacity:.8}.hero h1{font-size:25px;margin:7px 0 3px}.hero p{font-size:13px;margin:0;color:#eee9ff}.fox{font-size:61px;filter:drop-shadow(0 5px 2px #3c287355)}
-.progressrow{display:flex;align-items:center;gap:10px;margin:20px 2px 14px}.progress{height:12px;background:#eadfca;border-radius:20px;overflow:hidden;flex:1}.progress i{display:block;width:0;height:100%;background:var(--green);border-radius:20px;transition:width .3s}.count{font-size:12px;font-weight:900;color:#8b806d}
-.game{background:white;border-radius:27px;padding:22px 18px;box-shadow:0 7px 0 #eee1ca;text-align:center;flex:1}.hint{font-size:12px;color:#9b91ab;font-weight:900;letter-spacing:1px}.question{font-size:27px;line-height:1.3;font-weight:950;margin:18px 0 5px}.sub{font-size:14px;color:#8c95a5}.sound{background:#eeeaff;color:var(--purple);border-radius:18px;padding:10px 17px;font-weight:900;margin:14px 0 4px}.answers{display:grid;gap:10px;margin-top:18px}.answer{background:#fff;border:2px solid #e8e5ee;border-radius:16px;padding:14px 13px;text-align:left;font-weight:850;color:var(--ink);box-shadow:0 3px 0 #eeeaf1;transition:.12s}.answer:active{transform:translateY(2px);box-shadow:none}.answer.correct{border-color:var(--green);background:#eafff3;color:#287e5c}.answer.wrong{border-color:var(--pink);background:#fff0f2;color:#b54b62}.answer:disabled{cursor:default}
-.feedback{min-height:43px;padding:12px 0 2px;font-weight:900;font-size:14px}.next{width:100%;background:var(--yellow);color:#59451a;padding:15px;border-radius:16px;font-weight:950;box-shadow:0 5px 0 #dfb542}.next:disabled{opacity:.45;box-shadow:none;cursor:default}
-.footer{text-align:center;font-size:12px;color:#a49a88;padding:16px 0 0}.result{display:none;text-align:center;padding:20px 8px}.result .big{font-size:76px}.result h2{font-size:27px;margin:8px}.result p{color:#8992a2;line-height:1.6}.again{background:var(--purple);color:white;padding:15px 24px;border-radius:16px;font-weight:950;box-shadow:0 5px 0 #5941b7}
-@media(min-height:780px){.game{margin-top:4px;padding-top:30px}.question{margin-top:26px}.answers{margin-top:25px}}
-</style>
-</head>
-<body><main class="app">
-<header><div class="logo">🎮 英语闯关</div><div class="score">⭐ <span id="score">0</span></div></header>
-<section class="hero"><div><small>每日轻松玩一局</small><h1>答对就升级！</h1><p>每天学几句，慢慢就会说啦</p></div><div class="fox">🦊</div></section>
-<div class="progressrow"><div class="progress"><i id="bar"></i></div><span class="count" id="count">1 / 5</span></div>
-<section class="game" id="game">
-<div class="hint" id="hint">选出正确的英文</div><div class="question" id="question">你好！</div><div class="sub" id="sub">你会怎么说？</div>
-<button class="sound" id="sound" onclick="playQuestion()">🔊 听一听</button>
-<div class="answers" id="answers"></div><div class="feedback" id="feedback"></div>
-<button class="next" id="next" disabled onclick="advance()">选一个答案</button>
-</section>
-<section class="result" id="result"><div class="big">🏆</div><h2>这一局完成！</h2><p id="resulttext"></p><button class="again" onclick="start()">再玩一局 ↻</button></section>
-<div class="footer">轻松一点，每天进步一点点 🌱</div>
+:root{--ink:#29344d;--purple:#7659dc;--yellow:#ffd65b;--green:#63c99a;--pink:#ff91a2;--cream:#fff5e2}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}button{font:inherit;border:0;cursor:pointer}.app{max-width:540px;margin:auto;padding:0 16px 28px;min-height:100vh}header{height:62px;display:flex;justify-content:space-between;align-items:center}.logo{font-weight:950;font-size:20px}.coins{background:white;border-radius:30px;padding:8px 13px;font-weight:900;box-shadow:0 3px #eddfc6}.hero{background:linear-gradient(125deg,#7759dd,#a18af4);border-radius:25px;color:white;padding:17px 19px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 6px #5941b9}.hero small{font-weight:900;letter-spacing:1px;opacity:.8}.hero h1{font-size:25px;margin:7px 0}.hero p{font-size:13px;margin:0;color:#eee9ff}.fox{font-size:61px;animation:bob 2s infinite}@keyframes bob{50%{transform:translateY(-6px) rotate(5deg)}}.daily{display:flex;justify-content:space-between;margin:17px 2px 9px;font-size:13px;font-weight:850}.track{height:10px;border-radius:20px;background:#eadfcf;overflow:hidden}.track i{display:block;height:100%;background:var(--green);width:0;transition:.3s}.game{margin-top:17px;background:white;border-radius:24px;padding:19px 17px;box-shadow:0 6px #eddfc9;text-align:center}.tag{font-size:11px;color:var(--purple);font-weight:950;letter-spacing:1px}.prompt{font-size:26px;font-weight:950;margin:15px 0 4px;line-height:1.3}.hint{font-size:13px;color:#9299a8}.mascotline{margin:13px auto 4px;background:#f4f0ff;border-radius:16px;padding:10px;font-size:13px;color:#6652ae}.sound{background:#eeeaff;color:var(--purple);border-radius:15px;padding:10px 16px;font-weight:900;margin:10px 0}.choices{display:grid;gap:9px;margin:12px 0}.choice{padding:13px;border:2px solid #e9e6ee;border-radius:15px;background:#fff;text-align:left;font-weight:850;color:var(--ink);box-shadow:0 3px #eeeaf1}.choice.good{border-color:var(--green);background:#eafff3}.choice.bad{border-color:var(--pink);background:#fff0f2}.choice:disabled{opacity:1}.feedback{min-height:44px;padding:9px 2px;font-size:13px;font-weight:850;line-height:1.5}.mainbtn{width:100%;padding:14px;border-radius:15px;background:var(--yellow);font-weight:950;color:#584519;box-shadow:0 5px #dfb644}.mainbtn:disabled{opacity:.4;box-shadow:none}.stage{display:flex;justify-content:center;gap:8px;margin:13px 0}.dot{width:10px;height:10px;background:#e7dfd2;border-radius:20px}.dot.on{background:var(--purple);width:24px}.result{display:none;text-align:center;padding:15px}.result .trophy{font-size:72px}.result h2{font-size:25px}.result p{color:#8991a1;line-height:1.6}.review{background:#fff;border-radius:18px;padding:14px;text-align:left;margin:14px 0}.review b{color:var(--purple)}.small{font-size:12px;color:#8c95a4;line-height:1.6}.mode{display:flex;gap:7px;margin:15px 0 0}.mode span{flex:1;text-align:center;padding:10px 3px;background:#fff;border-radius:14px;font-size:11px;font-weight:850;color:#7a8293}.mode b{display:block;font-size:20px;margin-bottom:3px}@media(min-height:780px){.game{margin-top:23px;padding:25px 20px}.prompt{margin-top:22px}}
+</style></head><body><main class="app">
+<header><div class="logo">🦊 英语闯关乐园</div><div class="coins">⭐ <span id="score">0</span></div></header>
+<div class="hero"><div><small>FOX ADVENTURE · 今日任务</small><h1>帮狐狸完成冒险！</h1><p>学会英语，才能拿到宝藏 🎁</p></div><div class="fox">🦊</div></div>
+<div class="daily"><span id="mission">🎯 今日任务：完成一场冒险</span><span id="stepcount">0/8</span></div><div class="track"><i id="progress"></i></div>
+<div class="mode"><span><b>🧠</b>记单词</span><span><b>👂</b>听力挑战</span><span><b>🗣️</b>开口表达</span><span><b>🏆</b>闯关奖励</span></div>
+<section class="game" id="game"><div class="stage" id="dots"></div><div class="tag" id="kind">第一关 · 认识新朋友</div><div class="prompt" id="question">你好！</div><div class="hint" id="hint">选择正确的英文表达</div><div class="mascotline" id="coach">🦊 小狐狸：准备好了吗？我们出发！</div><button class="sound" id="sound" onclick="listen()">🔊 听标准发音</button><div class="choices" id="choices"></div><div class="feedback" id="feedback"></div><button class="mainbtn" id="next" disabled onclick="advance()">选一个答案</button></section>
+<section class="result" id="result"><div class="trophy">🏆</div><h2>冒险成功！</h2><p id="resulttext"></p><div class="review" id="review"></div><button class="mainbtn" onclick="start()">再玩一局，继续冒险！</button></section>
+<p class="small" style="text-align:center;margin:17px 8px">每一局都能学到新表达。答错也没关系，小狐狸会陪你复习。🌱</p>
 </main>
 <script>
-const rounds=[
-{q:'你好！',sub:'你会怎么说？',a:['Hello!','Good night!','Thank you!'],right:0,why:'Hello! 就是“你好！”，见面时最常用。',say:'Hello!'},
-{q:'谢谢！',sub:'选出正确的英文',a:['Sorry!','Thanks!','Please!'],right:1,why:'Thanks! 是日常生活中最常见的“谢谢”。',say:'Thanks!'},
-{q:'你好吗？',sub:'选出正确的英文',a:['How are you?','What is your name?','Where are you?'],right:0,why:'How are you? 用来问候别人“你好吗？”。',say:'How are you?'},
-{q:'我叫 Anna。',sub:'怎样介绍自己的名字？',a:['I am Anna name.','My name is Anna.','I like Anna.'],right:1,why:'My name is... 意思是“我的名字是……”。',say:'My name is Anna.'},
-{q:'很高兴认识你。',sub:'初次见面可以说',a:['See you!','Nice to meet you.','Good morning.'],right:1,why:'Nice to meet you. 是初次见面的礼貌表达。',say:'Nice to meet you.'},
-{q:'不客气。',sub:'别人说 Thank you，你可以回答',a:['You are welcome.','I am hungry.','Goodbye.'],right:0,why:'You are welcome. 意思是“不客气”。',say:'You are welcome.'},
-{q:'请给我一杯咖啡。',sub:'在咖啡店怎么说？',a:['Coffee is black.','A coffee, please.','I see coffee.'],right:1,why:'A coffee, please. 就是“请给我一杯咖啡”。',say:'A coffee, please.'},
-{q:'再见！',sub:'选出正确的英文',a:['Goodbye!','Good job!','Good evening!'],right:0,why:'Goodbye! 是“再见！”。',say:'Goodbye!'}
+const lessons=[
+{kind:'单词寻宝 · 1/8',q:'“你好”用英语怎么说？',hint:'第一次见面，最常用的问候语',coach:'🦊 小狐狸：先学会打招呼，才能交到新朋友！',opts:['Hello','Goodbye','Sorry'],a:0,why:'Hello /həˈloʊ/：你好。见面时可以说 Hello!'},
+{kind:'听力挑战 · 2/8',q:'听一听：Thank you',hint:'听完后选出中文意思',coach:'🦊 仔细听哦！听不清可以再点一次。',opts:['对不起','谢谢你','请进'],a:1,why:'Thank you：谢谢你。别人帮助你时可以这样表达。',say:'Thank you.'},
+{kind:'表达练习 · 3/8',q:'“我叫 Lily。”',hint:'选择正确的自我介绍',coach:'🦊 认识新朋友时，告诉对方你的名字吧！',opts:['My name is Lily.','I name Lily.','My Lily name.'],a:0,why:'My name is...：我的名字是……。例如 My name is Lily.'},
+{kind:'单词寻宝 · 4/8',q:'Please 是什么意思？',hint:'点餐时经常会用到',coach:'🦊 记住礼貌用语，会让交流更自然。',opts:['再见','请；劳驾','朋友'],a:1,why:'Please：请、劳驾。A tea, please. 请给我一杯茶。'},
+{kind:'听力挑战 · 5/8',q:'听一听：How are you?',hint:'选出这句问候的意思',coach:'🦊 朋友问候你时，听听他在说什么！',opts:['你好吗？','你叫什么？','你在哪里？'],a:0,why:'How are you?：你好吗？常见回答是 I’m fine, thank you.' ,say:'How are you?'},
+{kind:'句子拼图 · 6/8',q:'“很高兴认识你。”',hint:'选择正确的英文句子',coach:'🦊 这句话能让第一次见面更友好！',opts:['Nice to meet you.','See you tomorrow.','I am sleepy.'],a:0,why:'Nice to meet you：很高兴认识你。初次见面时使用。'},
+{kind:'生活应用 · 7/8',q:'在咖啡店说“请给我一杯咖啡。”',hint:'选择最自然的说法',coach:'🦊 你已经可以去点一杯咖啡啦！',opts:['A coffee, please.','I coffee like.','Coffee thank you?'],a:0,why:'A coffee, please.：请给我一杯咖啡。please 放在句尾也很自然。'},
+{kind:'终极挑战 · 8/8',q:'别人说 Thank you，你怎么回答？',hint:'选择“不客气”的表达',coach:'🦊 最后一题！答对就能打开宝箱！',opts:['You are welcome.','I am welcome.','You are good.'],a:0,why:'You’re welcome：不客气。也可以说 No problem.'}
 ];
-let index=0,score=Number(localStorage.getItem('eg-mini-score')||0),correct=0,locked=false,deck=[];
+let i=0,points=0,hit=0,done=false,score=Number(localStorage.getItem('foxEnglishStars')||0);
 const $=id=>document.getElementById(id);
-function shuffle(){deck=[...rounds].sort(()=>Math.random()-.5).slice(0,5)}
-function start(){index=0;correct=0;locked=false;shuffle();$('game').style.display='block';$('result').style.display='none';render()}
-function render(){locked=false;let q=deck[index];$('hint').textContent='第 '+(index+1)+' 题 · 选一选';$('question').textContent=q.q;$('sub').textContent=q.sub;$('count').textContent=(index+1)+' / 5';$('bar').style.width=(index/5*100)+'%';$('feedback').textContent='';$('next').disabled=true;$('next').textContent='选一个答案';$('answers').innerHTML='';q.a.forEach((v,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=['A','B','C'][i]+'　'+v;b.onclick=()=>choose(i,b);$('answers').appendChild(b)});$('score').textContent=score}
-function choose(i,b){if(locked)return;locked=true;let q=deck[index],ok=i===q.right;document.querySelectorAll('.answer').forEach((x,j)=>{x.disabled=true;if(j===q.right)x.classList.add('correct')});if(ok){correct++;score+=10;$('feedback').textContent='🎉 答对啦！+10 星星　'+q.why}else{b.classList.add('wrong');$('feedback').textContent='没关系，再记一下：'+q.why}localStorage.setItem('eg-mini-score',score);$('score').textContent=score;$('next').disabled=false;$('next').textContent=index===4?'看看成绩 🏆':'下一题 →'}
-function advance(){if(!locked)return;index++;if(index<5){render();return}$('bar').style.width='100%';$('game').style.display='none';$('result').style.display='block';$('resulttext').textContent='你答对了 '+correct+' / 5 题！本局获得 '+(correct*10)+' 颗星星。累计星星：'+score+'。每天玩一局，英语会越来越好！'}
-function playQuestion(){let text=deck[index].say;if(!('speechSynthesis'in window)){ $('feedback').textContent='当前浏览器暂不支持语音朗读';return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}
+function start(){i=0;points=0;hit=0;done=false;$('game').style.display='block';$('result').style.display='none';render()}
+function render(){done=false;let q=lessons[i];$('kind').textContent=q.kind;$('question').textContent=q.q;$('hint').textContent=q.hint;$('coach').textContent=q.coach;$('feedback').textContent='';$('stepcount').textContent=i+'/8';$('progress').style.width=(i/8*100)+'%';$('score').textContent=score;$('next').disabled=true;$('next').textContent='选一个答案';$('choices').innerHTML='';$('dots').innerHTML='';for(let n=0;n<8;n++){let d=document.createElement('i');d.className='dot '+(n===i?'on':'');$('dots').appendChild(d)}q.opts.forEach((v,n)=>{let b=document.createElement('button');b.className='choice';b.textContent=['A','B','C'][n]+'　'+v;b.onclick=()=>answer(n,b);$('choices').appendChild(b)})}
+function answer(n,b){if(done)return;done=true;let q=lessons[i],ok=n===q.a;document.querySelectorAll('.choice').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('good')});if(ok){hit++;points+=10;score+=10;$('feedback').textContent='🎉 太棒啦！+10 星星。'+q.why}else{b.classList.add('bad');$('feedback').textContent='💛 没关系，记住这个知识点：'+q.why}localStorage.setItem('foxEnglishStars',score);$('score').textContent=score;$('next').disabled=false;$('next').textContent=i===7?'打开宝箱 🎁':'下一题 →'}
+function advance(){if(!done)return;i++;if(i<8){render();return}$('progress').style.width='100%';$('stepcount').textContent='8/8';$('game').style.display='none';$('result').style.display='block';$('resulttext').textContent='你答对了 '+hit+' / 8 题，获得 '+points+' 颗星星！本次学会了问候、自我介绍、礼貌表达和点咖啡。';$('review').innerHTML='<b>📖 本局学到的重点</b><p>Hello：你好</p><p>Thank you：谢谢你</p><p>My name is...：我叫……</p><p>Please：请；劳驾</p><p>How are you?：你好吗？</p><p>Nice to meet you：很高兴认识你</p><p>A coffee, please：请给我一杯咖啡</p><p>You are welcome：不客气</p>'}
+function listen(){let t=lessons[i].say||lessons[i].opts[lessons[i].a];if(!('speechSynthesis'in window)){$('feedback').textContent='此浏览器暂不支持语音朗读';return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.82;speechSynthesis.speak(u)}
 start();
 </script></body></html>

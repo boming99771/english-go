@@ -119,7 +119,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 <div class="hud-resources"><div class="resource"><span>⭐</span><b id="hudXp">0</b></div><div class="resource"><span>⚡</span><b>∞</b></div><div class="resource"><span>🪙</span><b id="hudCoins">0</b></div></div>
 <div class="streak">🔥 <b id="streak">0</b> 天</div>
 </header>
-<section id="home" class="view active">
+<section id="home" class="view">
 <div class="game-lobby">
   <div class="lobby-copy"><span class="world-tag">✦ 第一章 · 奇幻英语岛</span><h1>今天也来<br><b>冒险升级吧！</b></h1><p>和 Mimi 一起完成英语任务，探索新世界，收集你的第一套英语徽章。</p><button class="primary" onclick="startStory()">⚔️ 进入冒险剧情</button></div>
   <div class="lobby-art"><div class="lobby-orbit orbit-one"></div><div class="lobby-orbit orbit-two"></div><div class="lobby-star">✦</div><div class="lobby-mimi">👧🏻</div><div class="lobby-pet">🐱</div><div class="lobby-cloud">☁️</div><div class="lobby-name">Mimi <small>你的冒险伙伴</small></div></div>
@@ -215,5 +215,5 @@ function currentWord(){return vocab[wi]}function renderWord(){let v=currentWord(
 function speak(t){if(!('speechSynthesis'in window)){alert('当前浏览器不支持语音朗读。');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.88;speechSynthesis.speak(u)}
 function voice(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('当前浏览器暂不支持语音识别，可用键盘输入或系统听写。');return}let r=new SR();r.lang='en-US';r.onresult=e=>reply.value=e.results[0][0].transcript;r.onerror=()=>alert('语音识别暂不可用，请检查麦克风权限。');r.start()}
 function send(){let t=reply.value.trim();if(!t){alert('先输入一句英文回答吧。');return}mine.textContent=t;let s=t.toLowerCase();coach.textContent=(s.includes('my name')||s.includes("i'm")||s.includes('i am'))?'Great! Nice to meet you! 你已经完成自我介绍了。试着再说一句 “I’m from China.”':'Good try! 可以这样说：“My name is …”（我叫……）。再试一次，你会越来越自然。';chat.classList.remove('hidden');data.xp+=3;save()}
-stats();renderWord();
+stats();renderWord();startStory(0);
 </script></body></html>

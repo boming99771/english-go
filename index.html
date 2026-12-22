@@ -5,8 +5,43 @@
 
 /* 游戏动力：保留原版绿色视觉和页面布局 */
 .quest{margin:16px 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 8px 25px #183b2008}.questtop{display:flex;align-items:center;justify-content:space-between;gap:10px}.questtitle{font-weight:900;font-size:16px}.questpill{background:#f0f7e9;color:var(--green);border-radius:30px;padding:6px 10px;font-size:11px;font-weight:850}.questtrack{height:11px;background:#edf0eb;border-radius:20px;overflow:hidden;margin:12px 0 8px}.questtrack i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8fca69,#d2e98d);transition:width .35s}.questfoot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}.reward{position:fixed;inset:0;background:#14251bcc;display:none;align-items:center;justify-content:center;padding:22px;z-index:20}.reward.show{display:flex;animation:fadein .25s}.rewardbox{background:#fff;border-radius:26px;padding:28px 22px;text-align:center;max-width:340px;width:100%;box-shadow:0 20px 70px #0004;animation:pop .35s}.rewardchest{font-size:68px;animation:bob 1.5s infinite}.rewardbox h2{margin:8px 0;color:var(--green)}.rewardbox p{color:var(--muted);line-height:1.6}@keyframes fadein{from{opacity:0}to{opacity:1}}@keyframes pop{from{transform:scale(.8)}to{transform:scale(1)}}
+
+/* === Anime pastel adventure theme === */
+:root{--green:#7357c8;--dark:#44336f;--lime:#ffe18a;--bg:#fff8f1;--ink:#342d49;--muted:#8b829c;--line:#eee3f2}
+body{background:radial-gradient(circle at 8% 12%,#ffe9ef 0,transparent 23%),radial-gradient(circle at 92% 32%,#e7e4ff 0,transparent 25%),#fff8f1;color:var(--ink)}
+.wrap{max-width:790px;padding-top:20px}
+.logo{letter-spacing:-.5px}.logo span{color:#9b70e8}
+.streak{background:#fff;border:2px solid #f2e6f7;box-shadow:0 4px 0 #eadcf0;color:#68558d}
+.hero{background:linear-gradient(125deg,#8f73e9 0%,#b58be9 52%,#f2a7c4 100%);border:3px solid #fff;color:white;border-radius:30px;padding:27px 28px;min-height:220px;box-shadow:0 8px 0 #e8d9f2,0 15px 30px #8061a51c;isolation:isolate}
+.hero:before{content:"🐱";position:absolute;right:24px;bottom:4px;font-size:clamp(82px,17vw,132px);line-height:1;filter:drop-shadow(0 8px 0 #6746a533);animation:mascotFloat 2.8s ease-in-out infinite;z-index:-0}
+.hero:after{width:155px;height:155px;right:20px;top:15px;background:#ffe58a;opacity:.45;box-shadow:-90px 105px 0 -55px #fff,-130px 40px 0 -62px #fff}
+.hero h1,.hero p,.hero .eyebrow,.hero button{position:relative;z-index:1;max-width:72%}
+.hero h1{font-size:clamp(27px,5.5vw,39px);text-shadow:0 2px 0 #775db5}.hero p{color:#fff8ff}
+.eyebrow{color:#fff1b8}
+.primary{background:linear-gradient(180deg,#fff0a9,#ffdb70);color:#5d477e;border:2px solid #fff;border-radius:16px;box-shadow:0 5px 0 #d7a95d,0 7px 14px #5a438522;transition:transform .15s,box-shadow .15s}
+.primary:active{transform:translateY(4px);box-shadow:0 1px 0 #d7a95d}
+.secondary{background:#f3eaff;color:#7759b6;border:2px solid #e6d6fb;border-radius:15px;box-shadow:0 3px 0 #dfd0f0}
+.card,.quest,.lesson,.stat{border:2px solid #f0e5f4;border-radius:22px;box-shadow:0 5px 0 #eee2ef,0 9px 22px #7357a00c}
+.card{background:#fff}
+.emoji{background:linear-gradient(145deg,#fff0d8,#f4e9ff);border:2px solid white;box-shadow:0 3px 0 #e8dced;border-radius:18px}
+.quest{background:linear-gradient(120deg,#fff,#fff5fb)}
+.questpill{background:#f2eaff;color:#805fc0}
+.questtrack{background:#f1e8f5;border:2px solid #fff;height:13px}
+.questtrack i{background:linear-gradient(90deg,#a98cf1,#f39fbd)}
+.nav{background:#fffaf5ed;border-top:2px solid #f0e4f1}
+.nav button{border-radius:16px;color:#9589a5}.nav button.active{background:#f1e8ff;color:#7757bd}
+.answer{border:2px solid #eee4f2;border-radius:17px;background:#fff;box-shadow:0 3px 0 #eee5f0;transition:transform .15s,border-color .15s}
+.answer:active{transform:scale(.98)}.answer.good{background:#edfae9;border-color:#a9d991;box-shadow:0 3px 0 #c9e8b9}.answer.bad{background:#fff0f2;border-color:#f0a7b7;box-shadow:0 3px 0 #f5d4dc}
+.bubble{border-radius:18px;background:#f4edff;border:1px solid #eadcf9}.bubble.me{background:#fff0f4;border:1px solid #f6d9e4}
+.word{color:#7859bd}
+.rewardbox{border:3px solid #fff0c4;box-shadow:0 12px 0 #e7d5ed,0 20px 70px #0004}
+.rewardchest{filter:drop-shadow(0 5px 0 #f3d7a5)}
+@keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+@keyframes popIn{0%{transform:scale(.94);opacity:.6}100%{transform:scale(1);opacity:1}}
+.lesson{animation:popIn .25s ease-out}
+@media(max-width:540px){.wrap{padding:13px 13px 95px}.hero{padding:22px 19px;min-height:210px}.hero h1,.hero p,.hero .eyebrow,.hero button{max-width:74%}.hero:before{right:9px;bottom:9px;font-size:90px}.hero:after{right:-20px;top:12px}.quest{padding:14px}.nav button{padding:7px 2px}}
 </style></head><body><main class="wrap">
-<header><div class="logo">🌱 English <span>Go</span></div><div class="streak">🔥 <b id="streak">0</b> 天连续学习</div></header>
+<header><div class="logo">🌈 English <span>Go</span></div><div class="streak">🔥 <b id="streak">0</b> 天连续学习</div></header>
 <section id="home" class="view active"><div class="hero"><div class="eyebrow">YOUR DAILY ENGLISH JOURNEY</div><h1>每天一点点，<br>英语越来越自然。</h1><p>从零基础开始，用短课程、单词和情景对话，练会真正用得上的英语。</p><button class="primary" onclick="begin()">开始今日学习 →</button></div>
 <div class="quest"><div class="questtop"><div><div class="questtitle">🎯 今日冒险任务</div><div class="muted" style="margin-top:4px">完成挑战，打开今日宝箱！</div></div><span class="questpill" id="questBadge">待出发</span></div><div class="questtrack"><i id="questbar"></i></div><div class="questfoot"><span id="questText">你的第一颗星星正在等你</span><b>🎁 +30 XP</b></div></div><div class="section"><h2>继续你的学习</h2><span class="muted">第 1 阶段 · 日常入门</span></div><div class="card"><div class="row"><div class="emoji">👋</div><div><b>第一课：打招呼与自我介绍</b><div class="muted">5 道练习 · 约 3 分钟</div></div></div><div class="progress"><i id="homebar"></i></div><p class="muted" id="progressText">完成课程，点亮你的第一颗星</p></div>
 <div class="section"><h2>今日学习目标</h2></div><div class="stats"><div class="stat">📖<b id="lessonStat">0/1</b><span class="muted">课程完成</span></div><div class="stat">🧠<b id="wordStat">0/5</b><span class="muted">单词学习</span></div><div class="stat">⭐<b id="xpStat">0 XP</b><span class="muted">累计经验</span></div></div></section>
